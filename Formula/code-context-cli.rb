@@ -1,27 +1,15 @@
 class CodeContextCli < Formula
   desc "Standalone MCP code-context tool CLI for AI coding agents"
   homepage "https://github.com/swissarmyhammer/swissarmyhammer/blob/main/README.md"
-  version "0.20.3"
+  version "0.20.4"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.3/code-context-cli-aarch64-apple-darwin.tar.xz"
-    sha256 "3f8a57c11cec0945d1f99348583d7f873cfa0c5f92710ee2f21f71e0fc34a727"
-  end
-  if OS.linux?
-    if Hardware::CPU.arm?
-      url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.3/code-context-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "3f853af4e551df7d9cf8b4802b439fc6115c1546031e2d1d96ea7fc6bf2a6a37"
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.3/code-context-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "fb69e4359c52d727622808a08e19a4e0c353aa2783d1f2fe43c17ade8b7d7c40"
-    end
+    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.4/code-context-cli-aarch64-apple-darwin.tar.xz"
+    sha256 "a51b029afb3743b0561546ca54759ed84bac0759e5554b85764e090a75e8e39c"
   end
   license any_of: ["MIT", "Apache-2.0"]
 
   BINARY_ALIASES = {
-    "aarch64-apple-darwin":      {},
-    "aarch64-unknown-linux-gnu": {},
-    "x86_64-unknown-linux-gnu":  {},
+    "aarch64-apple-darwin": {},
   }.freeze
 
   def target_triple
@@ -41,12 +29,6 @@ class CodeContextCli < Formula
 
   def install
     if OS.mac? && Hardware::CPU.arm?
-      bin.install "code-context"
-    end
-    if OS.linux? && Hardware::CPU.arm?
-      bin.install "code-context"
-    end
-    if OS.linux? && Hardware::CPU.intel?
       bin.install "code-context"
     end
 
