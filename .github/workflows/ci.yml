@@ -40,12 +40,21 @@ jobs:
           done
           exit $status
 
+      # Every formula installs on macOS. A formula installs on Linux only
+      # when its release has Linux builds (an OS.linux? block).
       - name: Find formulae
         id: list
         run: |
-          echo "formulae=$(ls Formula/*.rb | xargs -n1 basename | sed 's/\.rb$//' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          matrix=$(for f in Formula/*.rb; do
+            name=$(basename "$f" .rb)
+            jq -nc --arg f "$name" '{formula: $f, os: "macos-15"}'
+            if grep -q 'OS.linux?' "$f"; then
+              jq -nc --arg f "$name" '{formula: $f, os: "ubuntu-latest"}'
+            fi
+          done | jq -sc '{include: .}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
     outputs:
-      formulae: ${{ steps.list.outputs.formulae }}
+      matrix: ${{ steps.list.outputs.matrix }}
 
   links:
     name: Release URLs resolve
@@ -71,9 +80,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      matrix:
-        os: [macos-15, ubuntu-latest]
-        formula: ${{ fromJSON(needs.style.outputs.formulae) }}
+      matrix: ${{ fromJSON(needs.style.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 
