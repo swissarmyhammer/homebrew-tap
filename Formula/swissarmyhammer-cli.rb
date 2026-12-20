@@ -1,27 +1,15 @@
 class SwissarmyhammerCli < Formula
   desc "Command-line interface for SwissArmyHammer prompt management"
   homepage "https://github.com/swissarmyhammer/swissarmyhammer/blob/main/README.md"
-  version "0.20.3"
+  version "0.20.4"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.3/swissarmyhammer-cli-aarch64-apple-darwin.tar.xz"
-    sha256 "3640a0e896a765586f585e9a382858d7aa11d6ae20b35f0495c7f666412b3e67"
-  end
-  if OS.linux?
-    if Hardware::CPU.arm?
-      url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.3/swissarmyhammer-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "205a5aada762d83b2be2e7e524e2f9b29a26bdecb54644b125b8650894142c47"
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.3/swissarmyhammer-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "730417101410f35a949a0bbba26c3dcc72a3cddf813b253ff8b975c8b809d86a"
-    end
+    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.4/swissarmyhammer-cli-aarch64-apple-darwin.tar.xz"
+    sha256 "d76086ad9ca415d6931afb1a4c1369205a9a865a71adb67d1b7c89a6b99272b2"
   end
   license any_of: ["MIT", "Apache-2.0"]
 
   BINARY_ALIASES = {
-    "aarch64-apple-darwin":      {},
-    "aarch64-unknown-linux-gnu": {},
-    "x86_64-unknown-linux-gnu":  {},
+    "aarch64-apple-darwin": {},
   }.freeze
 
   def target_triple
@@ -41,12 +29,6 @@ class SwissarmyhammerCli < Formula
 
   def install
     if OS.mac? && Hardware::CPU.arm?
-      bin.install "sah"
-    end
-    if OS.linux? && Hardware::CPU.arm?
-      bin.install "sah"
-    end
-    if OS.linux? && Hardware::CPU.intel?
       bin.install "sah"
     end
 
