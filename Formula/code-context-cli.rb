@@ -1,10 +1,10 @@
 class CodeContextCli < Formula
   desc "Standalone MCP code-context tool CLI for AI coding agents"
   homepage "https://github.com/swissarmyhammer/swissarmyhammer/blob/main/README.md"
-  version "0.20.4"
+  version "0.20.5"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.4/code-context-cli-aarch64-apple-darwin.tar.xz"
-    sha256 "a51b029afb3743b0561546ca54759ed84bac0759e5554b85764e090a75e8e39c"
+    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.5/code-context-cli-aarch64-apple-darwin.tar.xz"
+    sha256 "83d870a9d7dce3b22bf01f09c5923a1f627f03c53e5a260e2d78dfa7fa42e91f"
   end
   license any_of: ["MIT", "Apache-2.0"]
 
