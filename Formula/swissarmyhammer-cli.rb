@@ -1,10 +1,10 @@
 class SwissarmyhammerCli < Formula
   desc "Command-line interface for SwissArmyHammer prompt management"
   homepage "https://github.com/swissarmyhammer/swissarmyhammer/blob/main/README.md"
-  version "0.20.4"
+  version "0.20.5"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.4/swissarmyhammer-cli-aarch64-apple-darwin.tar.xz"
-    sha256 "d76086ad9ca415d6931afb1a4c1369205a9a865a71adb67d1b7c89a6b99272b2"
+    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.5/swissarmyhammer-cli-aarch64-apple-darwin.tar.xz"
+    sha256 "7344ba82034db084c0604aa03f725dbbf2c6320efa3a728a9f440bc30fb74f80"
   end
   license any_of: ["MIT", "Apache-2.0"]
 
