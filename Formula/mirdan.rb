@@ -1,10 +1,10 @@
 class Mirdan < Formula
   desc "Mirdan CLI - Command-line interface for the Mirdan package manager"
   homepage "https://github.com/swissarmyhammer/swissarmyhammer/blob/main/README.md"
-  version "0.20.4"
+  version "0.20.5"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.4/mirdan-cli-aarch64-apple-darwin.tar.xz"
-    sha256 "e89d8d82d91affd4563b23fc021860e9850d15659a9eb986f54d81ec7a1c6b34"
+    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.5/mirdan-cli-aarch64-apple-darwin.tar.xz"
+    sha256 "33b8a84737d2d480f98da462f204d0c6beb6f7e977732483d284a2447f036282"
   end
   license any_of: ["MIT", "Apache-2.0"]
 
