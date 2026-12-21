@@ -1,10 +1,10 @@
 class Kanban < Formula
   desc "kanban — a git-native task board for humans and AI coding agents; CLI + MCP server over versionable .kanban/ files"
   homepage "https://github.com/swissarmyhammer/swissarmyhammer/blob/main/README.md"
-  version "0.20.4"
+  version "0.20.5"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.4/kanban-cli-aarch64-apple-darwin.tar.xz"
-    sha256 "4b068c0afdcc14adb56eedab6902d43b69de0f6479be58ec8b0722fba5ea221f"
+    url "https://github.com/swissarmyhammer/swissarmyhammer/releases/download/v0.20.5/kanban-cli-aarch64-apple-darwin.tar.xz"
+    sha256 "13758db36fbcd4f1cf5b5be0cef818e4c95ced482ea7d72aa9264d53ca1fb58b"
   end
   license any_of: ["MIT", "Apache-2.0"]
 
