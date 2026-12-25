@@ -17,7 +17,7 @@ jobs:
     name: Style and README
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Tap this repository
         run: brew tap swissarmyhammer/tap "$GITHUB_WORKSPACE"
@@ -60,7 +60,7 @@ jobs:
     name: Release URLs resolve
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check every url
         run: |
           status=0
@@ -82,7 +82,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.style.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Homebrew
         if: runner.os == 'Linux'
